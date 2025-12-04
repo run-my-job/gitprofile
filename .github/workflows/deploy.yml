@@ -1,10 +1,6 @@
 name: Deploy
 
-on:
-  push:
-    branches: [main]
-
-  workflow_dispatch:
+on: push
 
 permissions:
   contents: read
@@ -17,7 +13,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -53,7 +49,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: build
     steps:
       - name: Deploy to GitHub Pages
